@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKA PMII NTB - Sinergi Gerakan</title>
+    <meta name="description" content="Website resmi Ikatan Keluarga Alumni (IKA) PMII Nusa Tenggara Barat (NTB).">
+    
+    <!-- Critical Preload Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://ikapmiintb.or.id">
+    
+    <!-- Favicon & Open Graph -->
+    <link rel="icon" href="https://ikapmiintb.or.id/wp-content/uploads/2026/06/ikon.png" type="image/png">
+    <meta property="og:url" content="https://www.ikapmiintb.or.id/">
+    <meta property="og:title" content="IKA PMII NTB - Sinergi Alumni &amp; Donasi Pergerakan">
+    <meta property="og:image" content="https://ikapmiintb.or.id/wp-content/uploads/2026/06/ikon.png">
+
+    <!-- Critical CSS (Inline) -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+        
+        /* Critical Path: Preloader */
+        .preloader-slide-out { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+        @keyframes pulse-custom {
+            0%, 100% { transform: scale(1); opacity: 1; filter: drop-shadow(0 0 20px rgba(9, 115, 214, 0.2)); }
+            50% { transform: scale(0.95); opacity: 0.8; filter: drop-shadow(0 0 10px rgba(9, 115, 214, 0.1)); }
+        }
+        .animate-pulse-custom { animation: pulse-custom 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        /* Hero Section Baseline */
+        #hero { height: 100dvh; background: #000; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+    
+    <!-- Tailwind CSS with PurgeCSS optimizations -->
+    <link href="https://cdn.tailwindcss.com" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://cdn.tailwindcss.com" rel="stylesheet"></noscript>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0973d6',
+                        secondary: '#2918a9',
+                        accent: '#ffcb05',
+                        surface: '#ffffff',
+                        background: '#ffffff',
+                        textmain: '#000000',
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'hover': '0 20px 40px -10px rgba(9, 115, 214, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts (optimized loading) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Poppins:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&family=Poppins:wght@700;900&display=swap" rel="stylesheet"></noscript>
+    
+    <!-- Font Awesome (async loading) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+    
+    <style>
+        /* Sembunyikan Scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Scroll Reveal */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Custom Background Patterns (lazy loaded) */
+        .bg-img-tentang::before, .bg-img-donasi::before {
+            content: ''; position: absolute; inset: 0;
+            background-size: cover; background-position: center;
+            opacity: 0.15; z-index: -1; pointer-events: none;
+            transition: transform 0.7s ease;
+        }
+        .bg-img-tentang::before {
+            background-image: url('https://ikapmiintb.or.id/wp-content/uploads/2026/06/tentang.jpeg');
+        }
+        .bg-img-donasi::before {
+            background-image: url('https://ikapmiintb.or.id/wp-content/uploads/2026/06/donasi.jpg');
+        }
+
+        /* Kartu Donasi Spotlight */
+        .dw-spotlight-card { 
+            display: block; aspect-ratio: 16 / 9; background-size: cover; 
+            background-position: center; position: relative; 
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .dw-spotlight-card:hover { transform: scale(1.03); }
+        .dw-spotlight-card::before { 
+            content: ''; position: absolute; inset: 0; 
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.1) 100%); 
+            z-index: 1; 
+        }
+        .dw-spotlight-inner { 
+            position: relative; z-index: 10; display: flex; flex-direction: column; 
+            height: 100%; padding: 2.5rem; justify-content: space-between; 
+        }
+        @media (max-width: 768px) { .dw-spotlight-inner { padding: 1.5rem; } }
+        
+        /* Skeleton Loading Animation */
+        .skeleton-gradient {
+            background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+            background-size: 200% 100%;
+            animation: loadingSkeleton 1.5s infinite;
+        }
+        @keyframes loadingSkeleton {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-white text-black">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 z-[100] flex items-center justify-center bg-white transition-all duration-700 ease-in-out">
+        <div class="animate-pulse-custom z-10">
+            <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/ikon.png" alt="Ikon IKA PMII" class="h-24 md:h-32 w-auto" loading="eager" decoding="sync" onerror="this.src='https://placehold.co/200x200/transparent/0973d6?text=IKON'">
+        </div>
+    </div>
+
+    <!-- Fullscreen Mobile Menu -->
+    <nav id="full-menu" class="fixed inset-0 h-[100dvh] z-50 bg-white/95 backdrop-blur-md flex-col justify-center items-center opacity-0 pointer-events-none transition-all duration-500 hidden" aria-hidden="true">
+        <button id="close-menu" aria-label="Tutup Menu" class="absolute top-8 right-8 md:top-12 md:right-12 text-[30px] text-black hover:text-blue-500 focus:text-blue-500 focus:outline-none transition-transform duration-300 hover:rotate-90 z-20">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <ul class="flex flex-col items-center justify-center text-center font-bold text-[30px] space-y-8 w-full h-full z-20 tracking-tight">
+            <li class="transform translate-y-8 opacity-0 transition-all duration-500 delay-100 menu-item"><a href="https://ikapmiintb.or.id" class="hover:text-blue-600 transition-colors focus:outline-none focus:text-blue-600">BERANDA</a></li>
+            <li class="transform translate-y-8 opacity-0 transition-all duration-500 delay-150 menu-item"><a href="https://tentang.ikapmiintb.or.id" class="hover:text-blue-600 transition-colors focus:outline-none focus:text-blue-600">TENTANG</a></li>
+            <li class="transform translate-y-8 opacity-0 transition-all duration-500 delay-200 menu-item"><a href="https://berita.ikapmiintb.or.id" class="hover:text-blue-600 transition-colors focus:outline-none focus:text-blue-600">BERITA</a></li>
+            <li class="transform translate-y-8 opacity-0 transition-all duration-500 delay-250 menu-item"><a href="https://alumni.ikapmiintb.or.id" class="hover:text-blue-600 transition-colors focus:outline-none focus:text-blue-600">ALUMNI</a></li>
+            <li class="transform translate-y-8 opacity-0 transition-all duration-500 delay-300 menu-item"><a href="https://donasi.ikapmiintb.or.id" class="hover:text-blue-600 transition-colors focus:outline-none focus:text-blue-600">DONASI</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 w-full z-40 transition-all duration-500 bg-transparent py-5 md:py-8 text-white border-b border-transparent">
+        <div class="container mx-auto px-6 lg:px-12 flex justify-between items-center">
+            <a href="https://ikapmiintb.or.id" class="flex items-center cursor-pointer overflow-hidden focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded-[15px]" aria-label="Beranda IKA PMII NTB">
+                <img id="header-logo" src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/ikon.png" alt="Ikon IKA PMII NTB" class="h-10 md:h-12 w-auto transition-all duration-500 transform -translate-y-full opacity-0" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/100x100/transparent/ffffff?text=IKON'">
+            </a>
+            <div class="flex items-center gap-6 md:gap-8 text-[20px] drop-shadow-md">
+                <button id="audio-toggle" aria-label="Kontrol Suara" class="hover:text-yellow-400 focus:text-yellow-400 focus:outline-none transition-transform hover:scale-110" title="Nyalakan/Matikan Suara">
+                    <i id="audio-icon" class="fa-solid fa-volume-xmark"></i>
+                </button>
+                <button id="menu-toggle" aria-label="Buka Menu" class="hover:text-yellow-400 focus:text-yellow-400 focus:outline-none transition-transform hover:scale-110" title="Buka Menu Navigasi">
+                    <i class="fa-solid fa-bars-staggered"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative h-[100dvh] w-full flex items-center justify-center overflow-hidden bg-black">
+            <video id="hero-video" class="absolute w-auto min-w-full min-h-full max-w-none object-cover z-0" autoplay loop muted playsinline poster="https://ikapmiintb.or.id/wp-content/uploads/2026/06/baground.png">
+                <source src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/hero.mp4" type="video/mp4">
+            </video>
+            
+            <div class="absolute inset-0 z-10 bg-black/60 transition-colors duration-300"></div>
+            <div class="absolute inset-0 z-10 bg-gradient-to-tr from-blue-600/60 to-indigo-900/30 mix-blend-multiply"></div>
+            
+            <div class="relative z-20 flex flex-col items-center justify-center px-6 w-full text-center">
+                <h1 class="font-bold text-[50px] mb-8 tracking-tight reveal leading-tight drop-shadow-2xl bg-gradient-to-r from-white to-yellow-300 text-transparent bg-clip-text">
+                    IKA PMII NTB
+                </h1>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto reveal delay-200 font-bold text-[14px]">
+                    <a href="https://donasi.ikapmiintb.or.id" class="w-full sm:w-48 bg-yellow-400 text-black py-4 rounded-[15px] hover:bg-white focus:ring-4 focus:ring-yellow-300 focus:outline-none hover:-translate-y-1 transition-all duration-300 text-center shadow-lg">
+                        <i class="fa-solid fa-hand-holding-heart mr-2"></i> Donasi
+                    </a>
+                    <a href="https://alumni.ikapmiintb.or.id" class="w-full sm:w-48 bg-white/10 backdrop-blur-md text-white border border-white/20 py-4 rounded-[15px] hover:bg-white hover:text-blue-600 focus:ring-4 focus:ring-white/50 focus:outline-none hover:-translate-y-1 transition-all duration-300 text-center shadow-lg">
+                        <i class="fa-solid fa-users mr-2"></i> Alumni
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-bounce reveal delay-500">
+                <i class="fa-solid fa-chevron-down text-white/70 text-[20px]" aria-hidden="true"></i>
+            </div>
+        </section>
+
+        <!-- Tentang + Slider -->
+        <section class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-12 max-w-7xl">
+                <div class="flex flex-col lg:flex-row items-center gap-12">
+                    <!-- Slider -->
+                    <div class="w-full lg:w-1/2 reveal">
+                        <div class="overflow-hidden rounded-[15px] shadow-soft bg-slate-100 p-4">
+                            <div id="about-slider" class="relative">
+                                <div class="slide active">
+                                    <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/fathan-subchi.jpg" alt="Fathan Subchi" loading="lazy" class="w-full h-auto object-cover rounded-[10px]" onerror="this.src='https://placehold.co/600x400/0973d6/ffffff?text=IKON'">
+                                    <div class="mt-3">
+                                        <h3 class="font-bold">Fathan Subchi</h3>
+                                        <p class="text-sm font-medium">Ketua Umum IKA PMII</p>
+                                    </div>
+                                </div>
+                                <div class="slide">
+                                    <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/akhdiansyah.jpeg" alt="Akhdiansyah" loading="lazy" class="w-full h-auto object-cover rounded-[10px]" onerror="this.src='https://placehold.co/600x400/0973d6/ffffff?text=IKON'">
+                                    <div class="mt-3">
+                                        <h3 class="font-bold">Akhdiansyah</h3>
+                                        <p class="text-sm font-medium">Ketua IKA PMII NTB</p>
+                                    </div>
+                                </div>
+                                <div class="slide">
+                                    <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/Muhammad-akri.webp" alt="Muhammad Akri" loading="lazy" class="w-full h-auto object-cover rounded-[10px]" onerror="this.src='https://placehold.co/600x400/0973d6/ffffff?text=IKON'">
+                                    <div class="mt-3">
+                                        <h3 class="font-bold">Muhammad Akri</h3>
+                                        <p class="text-sm font-medium">Sekretaris IKA PMII NTB</p>
+                                    </div>
+                                </div>
+                                <div class="slide">
+                                    <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/Heri-Widodo.webp" alt="Heri Widodo" loading="lazy" class="w-full h-auto object-cover rounded-[10px]" onerror="this.src='https://placehold.co/600x400/0973d6/ffffff?text=IKON'">
+                                    <div class="mt-3">
+                                        <h3 class="font-bold">Heri Widodo</h3>
+                                        <p class="text-sm font-medium">Bendahara IKA PMII NTB</p>
+                                    </div>
+                                </div>
+                                <div class="slide">
+                                    <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/Husni-Abidin.webp" alt="Husni Abidin" loading="lazy" class="w-full h-auto object-cover rounded-[10px]" onerror="this.src='https://placehold.co/600x400/0973d6/ffffff?text=IKON'">
+                                    <div class="mt-3">
+                                        <h3 class="font-bold">Husni Abidin</h3>
+                                        <p class="text-sm font-medium">Ketua Panitia Pembangunan Graha</p>
+                                    </div>
+                                </div>
+
+                                <div class="absolute left-2 top-1/2 -translate-y-1/2">
+                                    <button id="prev-slide" class="bg-white/80 px-3 py-2 rounded">❮</button>
+                                </div>
+                                <div class="absolute right-2 top-1/2 -translate-y-1/2">
+                                    <button id="next-slide" class="bg-white/80 px-3 py-2 rounded">❯</button>
+                                </div>
+
+                                <div class="dots mt-3" id="slider-dots" aria-hidden="false"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full lg:w-1/2 reveal text-[14px] font-medium">
+                        <p class="mb-5">IKA PMII NTB berdiri sebagai mercusuar intelektual yang berakar kokoh pada nilai Ahlussunnah wal Jama'ah. Organisasi ini menjadi wadah strategis bagi para profesor, akademisi, birokrat, hingga praktisi lintas sektor untuk meleburkan gagasan menjadi solusi nyata.</p>
+                        <p class="mb-5">Melalui transformasi advokasi teknokratis legislatif, IKA PMII NTB kini memegang peran krusial sebagai mitra strategis pembangunan daerah. Dari pengentasan kemiskinan hingga pengembangan laboratorium intelektual Graha Mahbub Djunaidi.</p>
+                        <p>Dengan menghimpun potensi alumni lintas generasi dan profesi, IKA PMII NTB berkomitmen menjadi kekuatan moral, intelektual, dan sosial yang berkontribusi dalam mewujudkan pembangunan Nusa Tenggara Barat yang maju, berdaya saing, dan berkeadaban.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spirit Gerakan -->
+        <section id="spirit" class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-bold text-[30px] mb-4 tracking-tight text-black uppercase">SPIRIT GERAKAN</h2>
+                    <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-[15px]"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+                    <article class="bg-white bg-img-tentang p-10 md:p-12 rounded-[15px] shadow-soft border border-slate-100 reveal delay-100 hover:shadow-hover hover:-translate-y-2 transition-all duration-500 group">
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 bg-blue-100 rounded-[15px] flex items-center justify-center mb-8 group-hover:bg-blue-600 transition-colors duration-300">
+                                <i class="fa-solid fa-handshake-angle text-[30px] text-blue-600 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 class="font-bold text-[20px] mb-4 text-black">Sahabat Berdaya</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">IKA PMII NTB mengubah modal intelektual menjadi kekuatan profesional dan politik yang solid. Wadah ini memperkuat kapasitas alumni serta memperluas akses strategis, menempatkan kader terbaik untuk memberikan kontribusi nyata bagi kemajuan Nusa Tenggara.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang p-10 md:p-12 rounded-[15px] shadow-soft border border-slate-100 reveal delay-200 hover:shadow-hover hover:-translate-y-2 transition-all duration-500 group">
+                        <div class="relative z-10">
+                            <div class="w-16 h-16 bg-indigo-100 rounded-[15px] flex items-center justify-center mb-8 group-hover:bg-indigo-900 transition-colors duration-300">
+                                <i class="fa-solid fa-seedling text-[30px] text-indigo-900 group-hover:text-white transition-colors"></i>
+                            </div>
+                            <h3 class="font-bold text-[20px] mb-4 text-black">Kader Terbina</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Graha Mahbub Djunaidi kini hadir sebagai laboratorium pemimpin dan pusat konsolidasi strategis. Komitmen ini membimbing kader mencapai kualitas unggul, siap mengisi posisi kunci nasional, serta memastikan estafet kepemimpinan berjalan dengan penuh integritas tinggi.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kompas Gerakan -->
+        <section id="kompas" class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-bold text-[30px] mb-4 tracking-tight text-black uppercase">KOMPAS GERAKAN</h2>
+                    <div class="w-20 h-1.5 bg-yellow-400 mx-auto rounded-[15px]"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    <article class="bg-white bg-img-tentang p-8 md:p-10 rounded-[15px] border border-slate-100 reveal delay-100 hover:shadow-soft hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="mb-6 w-14 h-14 bg-yellow-100 rounded-[15px] flex items-center justify-center group-hover:bg-yellow-400 transition-colors"><i class="fa-solid fa-network-wired text-[20px] text-yellow-400 group-hover:text-black transition-colors"></i></div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Sinergi Alumni</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Menyatukan potensi lintas generasi menjadi barisan kokoh, organisasi ini mengubah ikatan emosional masa lalu menjadi kekuatan profesional masa kini yang berdampak nyata bagi kemajuan daerah serta kemaslahatan masyarakat NTB.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang p-8 md:p-10 rounded-[15px] border border-slate-100 reveal delay-200 hover:shadow-soft hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="mb-6 w-14 h-14 bg-blue-100 rounded-[15px] flex items-center justify-center group-hover:bg-blue-600 transition-colors"><i class="fa-solid fa-building-columns text-[20px] text-blue-600 group-hover:text-white transition-colors"></i></div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Benteng Kebijakan</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Memosisikan diri sebagai think tank utama penyuplai kajian berbasis data bagi Pemerintah Provinsi NTB, memastikan setiap kebijakan daerah senantiasa lahir dari nalar ilmiah yang kuat dan keberpihakan bagi rakyat.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang p-8 md:p-10 rounded-[15px] border border-slate-100 reveal delay-300 hover:shadow-soft hover:-translate-y-2 transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="mb-6 w-14 h-14 bg-indigo-100 rounded-[15px] flex items-center justify-center group-hover:bg-indigo-900 transition-colors"><i class="fa-solid fa-rocket text-[20px] text-indigo-900 group-hover:text-white transition-colors"></i></div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Akselerasi Aksi</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Melampaui wacana melalui skema nyata Desa Berdaya untuk mengentaskan kemiskinan ekstrem. Hadirnya para alumni secara konsisten memastikan dampak program dirasakan manfaatnya hingga ke akar rumput.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wujud Gerakan -->
+        <section id="manifesto" class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-bold text-[30px] mb-4 tracking-tight text-black uppercase">WUJUD GERAKAN</h2>
+                    <div class="w-20 h-1.5 bg-indigo-900 mx-auto rounded-[15px]"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 max-w-7xl mx-auto auto-rows-fr">
+                    <article class="bg-white bg-img-tentang lg:col-span-3 p-8 md:p-10 rounded-[15px] shadow-sm border border-slate-100 reveal delay-100 hover:shadow-hover transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 bg-blue-100 rounded-[15px] flex items-center justify-center flex-shrink-0 group-hover:bg-blue-600 transition-colors">
+                                    <i class="fa-solid fa-mountain-sun text-[20px] text-blue-600 group-hover:text-white transition-colors"></i>
+                                </div>
+                                <h3 class="font-bold text-[20px] text-black">Kedaulatan Tambang</h3>
+                            </div>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Mengawal Ranperda Izin Pertambangan Rakyat dengan mengutamakan partisipasi lokal. Penegakan ketat standar reklamasi serta pengendalian limbah B3 menjadi fokus utama keberlangsungan ekosistem.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang lg:col-span-3 p-8 md:p-10 rounded-[15px] shadow-sm border border-slate-100 reveal delay-200 hover:shadow-hover transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-4 mb-5">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-[15px] flex items-center justify-center flex-shrink-0 group-hover:bg-yellow-400 transition-colors">
+                                    <i class="fa-solid fa-chart-line text-[20px] text-yellow-400 group-hover:text-black transition-colors"></i>
+                                </div>
+                                <h3 class="font-bold text-[20px] text-black">Akselerasi Ekonomi</h3>
+                            </div>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Program Desa Berdaya bertransformasi melampaui statistik, memfokuskan peningkatan kualitas hidup riil dan sinergi anggaran yang terukur demi mengentaskan kemiskinan ekstrem di Nusa Tenggara.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang lg:col-span-2 p-8 rounded-[15px] shadow-sm border border-slate-100 reveal delay-300 hover:shadow-hover transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-indigo-100 rounded-[15px] flex items-center justify-center mb-5 group-hover:bg-indigo-900 transition-colors"><i class="fa-solid fa-graduation-cap text-[20px] text-indigo-900 group-hover:text-white transition-colors"></i></div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Reformasi Edukasi</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Menunda pungutan biaya pendidikan komite sekolah hingga kajian dampak ekonomi selesai. Memastikan akses pendidikan tetap inklusif bagi seluruh lapisan.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang lg:col-span-2 p-8 rounded-[15px] shadow-sm border border-slate-100 reveal delay-400 hover:shadow-hover transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-blue-100 rounded-[15px] flex items-center justify-center mb-5 group-hover:bg-blue-600 transition-colors"><i class="fa-solid fa-users-rays text-[20px] text-blue-600 group-hover:text-white transition-colors"></i></div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Harmoni Desa</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Berperan sebagai penengah dalam Pilkades serentak, serta memperkuat kapasitas aparatur desa demi tata kelola pelayanan publik yang prima dan berintegritas.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-tentang lg:col-span-2 p-8 rounded-[15px] shadow-sm border border-slate-100 reveal delay-500 hover:shadow-hover transition-all duration-300 group">
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-[15px] flex items-center justify-center mb-5 group-hover:bg-yellow-400 transition-colors"><i class="fa-solid fa-map-location-dot text-[20px] text-yellow-400 group-hover:text-black transition-colors"></i></div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Konektivitas Wilayah</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Mendorong pemerataan pembangunan infrastruktur. Fokus pada peningkatan RS Manambai Abdulkadir sebagai pusat rujukan kesehatan yang mumpuni.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tahap Graha -->
+        <section id="programs" class="py-24 bg-white relative">
+            <div class="container mx-auto px-6 lg:px-12 relative z-10">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-bold text-[30px] mb-4 tracking-tight text-black uppercase">TAHAP GRAHA</h2>
+                    <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-[15px]"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto mb-20">
+                    <article class="bg-white bg-img-donasi p-8 pt-16 rounded-[15px] border border-slate-100 reveal delay-100 relative group hover:shadow-soft transition-all duration-300">
+                        <div class="relative z-10">
+                            <div class="absolute -top-16 -right-8 bg-blue-100 text-blue-600 font-bold px-5 py-3 rounded-bl-[15px] flex items-center gap-2 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
+                                <span class="text-[20px]">01</span><span class="text-[14px] tracking-wider">TRIWULAN AWAL</span>
+                            </div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Pembukaan Lahan</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Proses operasional mencakup penerbitan SK serta yayasan, pembukaan rekening khusus, hingga eksekusi opsi lahan strategis dengan target dana awal 40% - 50%.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-donasi p-8 pt-16 rounded-[15px] border border-slate-100 reveal delay-200 relative group hover:shadow-soft transition-all duration-300">
+                        <div class="relative z-10">
+                            <div class="absolute -top-16 -right-8 bg-indigo-100 text-indigo-900 font-bold px-5 py-3 rounded-bl-[15px] flex items-center gap-2 transition-colors duration-300 group-hover:bg-indigo-900 group-hover:text-white">
+                                <span class="text-[20px]">02</span><span class="text-[14px] tracking-wider">PROSES TAHUNAN</span>
+                            </div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Peletakan Batu</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Tahapan finalisasi IMB/PBG disusul groundbreaking. Pelaksanaan konstruksi diawasi melalui RAB progres mingguan dengan target capaian fisik 60% - 80%.</p>
+                        </div>
+                    </article>
+                    <article class="bg-white bg-img-donasi p-8 pt-16 rounded-[15px] border border-slate-100 reveal delay-300 relative group hover:shadow-soft transition-all duration-300">
+                        <div class="relative z-10">
+                            <div class="absolute -top-16 -right-8 bg-yellow-100 text-yellow-600 font-bold px-5 py-3 rounded-bl-[15px] flex items-center gap-2 transition-colors duration-300 group-hover:bg-yellow-400 group-hover:text-black">
+                                <span class="text-[20px]">03</span><span class="text-[14px] tracking-wider">TRIWULAN AKHIR</span>
+                            </div>
+                            <h3 class="font-bold text-[20px] mb-3 text-black">Aktivasi Operasional</h3>
+                            <p class="font-medium text-[14px] leading-relaxed text-black text-justify">Instalasi operasional gedung, soft launching, dan dimulainya operasional kantor penuh. Ruang siap difungsikan sebagai pusat aktivitas dan intelektual alumni.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="max-w-5xl mx-auto reveal delay-200 shadow-2xl rounded-[15px]">
+                    <a class="dw-spotlight-card rounded-[15px] focus:outline-none focus:ring-4 focus:ring-blue-600" href="https://donasi.ikapmiintb.or.id/campaign/pembangunan-graha-mahbub-djunaidi/" aria-label="Buka Halaman Donasi Graha Mahbub Djunaidi" style="--dw-spot-bg:url('https://ikapmiintb.or.id/wp-content/uploads/2026/06/donasi.jpg')">
+                        <div class="dw-spotlight-inner">
+                            <div class="flex justify-between items-start w-full">
+                                <div class="text-white font-black text-[30px] drop-shadow-md">IKA PMII NTB</div>
+                                <div class="bg-yellow-400 text-black px-5 py-2 rounded-[15px] font-bold text-[14px] shadow-md tracking-wide">Donasi Graha</div>
+                            </div>
+                            <div class="mt-auto flex flex-col items-start">
+                                <span class="inline-flex items-center justify-center bg-blue-600 text-white px-6 py-3 rounded-[15px] font-bold text-[14px] transition-all duration-300 hover:bg-white hover:text-blue-600 hover:shadow-lg">
+                                    <i class="fa-solid fa-wallet mr-2"></i> Salurkan Donasi
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DYNAMIC NEWS SECTION -->
+        <section id="news" class="py-24 bg-white">
+            <div class="container mx-auto px-6 lg:px-12">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-bold text-[30px] mb-4 tracking-tight text-black uppercase">BERITA UTAMA</h2>
+                    <div class="w-20 h-1.5 bg-blue-600 mx-auto rounded-[15px]"></div>
+                </div>
+
+                <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    <!-- Javascript akan merender Skeletons dan Data Berita di sini -->
+                </div>
+                
+                <div class="text-center mt-12 reveal">
+                    <a href="https://berita.ikapmiintb.or.id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-bold text-[14px] text-blue-600 hover:text-indigo-900 transition-colors group focus:outline-none focus:ring-2 focus:ring-blue-600 rounded-[15px] px-4 py-2">
+                        Berita Lainnya <i class="fa-solid fa-arrow-right-long transform group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer id="main-footer" class="bg-blue-600 pt-20 pb-10 transition-colors duration-500">
+        <div class="container mx-auto px-6 text-center flex flex-col items-center">
+            <div class="flex items-center justify-center mb-8 reveal">
+                <img src="https://ikapmiintb.or.id/wp-content/uploads/2026/06/ikon.png" alt="Ikon IKA PMII NTB" loading="lazy" class="h-20 w-auto filter drop-shadow-lg" onerror="this.src='https://placehold.co/150x150/transparent/ffffff?text=IKON'">
+            </div>
+
+            <div class="flex gap-8 mb-10 reveal delay-100">
+                <a href="https://instagram.com/ikapmiintb" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Instagram Kami" class="text-white hover:text-yellow-300 focus:text-yellow-300 focus:outline-none transform hover:-translate-y-2 transition-all duration-300 text-[30px]">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/people/Ika-Pmii-Ntb/61578031659534" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi Facebook Kami" class="text-white hover:text-yellow-300 focus:text-yellow-300 focus:outline-none transform hover:-translate-y-2 transition-all duration-300 text-[30px]">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="https://tiktok.com/@pw.ika.pmii.ntb" target="_blank" rel="noopener noreferrer" aria-label="Kunjungi TikTok Kami" class="text-white hover:text-yellow-300 focus:text-yellow-300 focus:outline-none transform hover:-translate-y-2 transition-all duration-300 text-[30px]">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
+            </div>
+
+            <div class="w-full max-w-lg border-t border-white/20 mb-8 reveal delay-200"></div>
+
+            <p class="font-medium text-[14px] text-white/80 reveal delay-300">
+                Copyright © 2026 - IKA PMII NTB
+            </p>
+        </div>
+    </footer>
+
+    <!-- Main Script (Optimized) -->
+    <script src="assets/main.min.js" defer></script>
+</body>
+</html>
